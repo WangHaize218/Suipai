@@ -1,0 +1,26 @@
+# Local signing material and credentials
+.suipai-signing/
+*.pem
+*.crt
+*.der
+*.key
+*.jks
+*.p12
+*.pfx
+*.keystore
+.env
+.env.*
+*.local
+# Build and test outputs
+*.apk
+*.aab
+*.zip
+*.log
+work/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
+!/downloads/Suipai-1.0.1.apk
