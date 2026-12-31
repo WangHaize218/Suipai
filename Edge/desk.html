@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark32.png"><title>随拍 · 接收台</title><link rel="stylesheet" href="desk.css"></head>
+<body><header><div class="brand"><img src="mark.png" width="40" alt="">随拍 <small>接收台</small></div><span id="net">中转未连接</span></header>
+<main><section class="intro"><div><small>当前对话</small><h1 id="title">请从 ChatGPT 打开扩展</h1><p id="status">在目标对话点随拍图标，将本页保持打开。</p></div><button id="back" class="fill">返回对话 ↗</button></section>
+<p id="health" role="status"></p><details id="pairing" open><summary>手机连接 <span id="brief">首次配对</span></summary><div class="setup">
+<div class="pair"><canvas id="grid" width="616" height="448" tabindex="0" role="button" title="点一下放大或缩小"></canvas><strong id="secret"></strong><p>用随拍扫描完整黑框，点击图案可放大。请勿分享本区域截图。</p></div>
+<div class="fields"><label>连接方式<select id="mode"><option value="public">公共中转 · 仅限非敏感样张</option><option value="custom">自有 MQTT 服务</option></select></label>
+<div id="fields" hidden><input id="url" placeholder="wss://服务器:端口/mqtt"><input id="user" placeholder="用户名"><input type="password" id="pass" placeholder="中转设备密码"></div>
+<p id="publicInfo">EMQX 公共测试中转能看到连接信息和密文大小。日常使用建议选择自有服务。</p>
+<label class="quick"><input type="checkbox" id="auto">下次点扩展图标自动连接</label><p>自动连接会在本机记住配置，并加密保存设备密码。</p>
+<button class="fill" id="connect">连接公共中转</button><button id="reset">更换配对码</button></div></div></details>
+<section class="queue"><div class="line"><h2>收图 <span id="count">0</span></h2><div><button id="lock" disabled>锁定该对话</button></div></div>
+<div class="meta"><span>已添加 <b id="added">0</b></span><span>排队 <b id="waiting">0</b></span><span id="flow"></span></div>
+<p id="note" role="status">点击照片放大。在 ChatGPT 输入框移除附件或发送消息。</p>
+<div id="items"></div></section>
+<details><summary>更多设置</summary>
+<div class="tools">
+<label>添加方式 <select id="drop"><option value="auto">自动</option><option value="drop">模拟拖入</option><option value="paste">模拟粘贴</option></select></label>
+</div>
+
+<p>自动清理确认已发送的电脑副本。清空会移除排队照片，保留正在接收或添加的照片，不影响手机和聊天。</p>
+<button id="clear">清空电脑暂存</button></details>
+</main><script src="preview.js"></script><script src="link.js"></script><script src="desk.js"></script></body></html>

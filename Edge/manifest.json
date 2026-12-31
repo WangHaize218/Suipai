@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "随拍",
+  "version": "1.0.1",
+  "description": "任一 ChatGPT 浮窗都能指定收图对话，按拍摄顺序添加图片，手动发送。",
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ],
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "随拍 · 打开接收台",
+    "default_icon": {
+      "16": "mark16.png",
+      "24": "mark24.png",
+      "32": "mark32.png",
+      "48": "mark48.png"
+    }
+  },
+  "background": {
+    "service_worker": "start.js"
+  },
+  "icons": {
+    "128": "mark.png",
+    "16": "mark16.png",
+    "24": "mark24.png",
+    "32": "mark32.png",
+    "48": "mark48.png"
+  }
+}
