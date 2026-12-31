@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src wss:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#fff1ae"><title>随拍</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff6d1;color:#3b2719;font:15px/1.5 sans-serif;overscroll-behavior:none}button,input,select{font:inherit;border:none;color:inherit;background:#fffdf2;border-radius:12px;padding:12px 15px;min-height:45px}button{touch-action:manipulation}button:active{opacity:.65}#app{height:100vh;display:flex;flex-direction:column}header,footer,.row{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px}header b{font-size:21px}#status{color:#6a4924;font-size:13px}#preview{position:relative;flex:1;background:#17130e;min-height:110px;overflow:hidden}video{height:100%;width:100%;object-fit:contain;display:block}#target{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);outline:3px solid #ffda54;box-shadow:0 0 0 1000px #0008;pointer-events:none}#info{position:absolute;bottom:5%;left:5%;width:90%;text-align:center;font-size:14px;color:white;background:#2b1a12df;padding:7px;border-radius:16px}#tray{display:flex;gap:8px;overflow-x:auto;padding:10px 15px;min-height:84px}#tray:empty:before{content:'拍完可继续翻页，电脑上最后点发送';color:#755932;font-size:13px;margin:auto}#tray button{width:54px;min-width:54px;height:65px;padding:0;display:flex;align-items:end;background-size:cover;background-position:center;overflow:hidden}#tray span{background:#382417e0;padding:3px 0;width:100%;font-size:12px;color:#fff1b5}footer{padding:10px 22px 21px}footer button{width:76px}#shot{width:72px;height:72px;border:4px solid #4c2f1b;box-shadow:inset 0 0 0 5px #fff9db;background:#ffcd35;border-radius:50%}#shot:active{transform:scale(.88)}#sheet,#detail{position:fixed;inset:0;overflow:auto;background:#fff9e6;color:#3c291e;padding:22px;z-index:8}h1{font-size:26px;margin:8px 0}p{font-size:14px;color:#735b40;margin:10px 0 16px}.light{background:#ffec9d;color:#432b1b}.primary{background:#432a1e;color:#fff3bb;width:100%}#sheet input,#sheet select{background:white;border:1px solid #ead9b2;width:100%;margin:5px 0 10px}#pair{font:17px monospace;letter-spacing:.4px}#sheet .row{padding:0;margin:8px 0 18px}.row button{flex:1}#photo{width:100%;max-height:64vh;object-fit:contain}#msg{font-size:12px;color:#745d43;padding:0 15px;text-align:center}#sheet label{font-size:13px;font-weight:600}#sheet button{margin:4px 0}#sheet .plain{background:none;color:#644526;width:100%}#detail button{margin:8px 0}#err{color:#a44720}small{color:#785732;font-weight:bold;letter-spacing:2px}#help{font-size:13px;background:#ffefbb;border-radius:12px;padding:11px}#quality{font-size:13px;max-width:105px;padding:9px}
+#sheet .quick{display:flex;align-items:center;gap:9px;font-size:15px;cursor:pointer}#sheet .quick input{width:20px;height:20px;accent-color:#64411d;margin:0;padding:0;min-height:20px;flex-shrink:0}.small{font-size:12px}
+#touch{position:absolute;inset:0;touch-action:none}#ring{position:absolute;transform:translate(-50%,-50%);width:62px;height:62px;border:2px solid #ffdc40;box-shadow:0 0 2px #111;border-radius:14px;pointer-events:none}
+#controls{display:flex;align-items:center;gap:7px;padding:6px 12px 0}#controls>*{padding:5px 9px;min-height:36px;font-size:13px}#native{color:#492f1e;background:#ffdf69;font-weight:bold}#factor{color:#5c3e14;font-variant-numeric:tabular-nums}
+#zoom{min-width:36px;flex:1;width:60px;accent-color:#96600c}#lens{max-width:24%;background:#fffdf1}#tray:empty:before{content:'点画面对焦，双指变焦 · 拍小字推荐系统相机'}#shot:disabled{opacity:.5}#detail #inspect{max-height:58vh;overflow:auto}#photo{display:block}#photo.big{width:auto;max-height:none;max-width:none}#detail button{padding:10px}#app{height:100dvh}#tray{flex-shrink:0}#tray button{height:62px}#preview{flex:1 1 0}
+#scanHint{display:none}.scanning #scanHint{display:block;text-align:center;color:#5a411f;padding:16px 10px 28px;font-size:15px;min-height:85px}
+.scanning #controls,.scanning footer,.scanning #status,.scanning #info,.scanning #msg,.scanning #tray,.scanning #progress{display:none!important}
+.scanning #target{width:87%;height:auto;aspect-ratio:20/14;outline:2px dashed #ffe564;box-shadow:0 0 0 1000px #0004;border-radius:8px}
+.scanning header{background:#fff1ae}.scanning #settings{color:#3b2819}#health{font-size:12px;padding:3px 14px;color:#724912;text-align:center}#health:empty,.scanning #health{display:none}
+#pairResult{position:fixed;inset:0;z-index:20;background:#fff2b7;color:#3e291c;padding:20vh 8vw 0;text-align:center}#pairResult p{color:#715434}#pairResult small{color:#6a4924}#pairResult h1{font-size:25px;margin-top:14px}#cancelPair{margin-top:22px;background:#ffde68}
+#remove{background:#fae7e1;color:#a33521;width:100%}#detail p.small{text-align:center;margin:4px 0}#detail button[hidden]{display:none}
+#undoBar{position:fixed;left:5%;width:90%;bottom:112px;z-index:6;padding:5px 6px 5px 16px;background:#42291b;box-shadow:0 4px 18px #0004;border-radius:14px;font-size:13px}#undoBar:not([hidden]){display:flex;align-items:center;justify-content:space-between}#undo{color:#ffe482;background:transparent;flex-shrink:0}
+header{background:#fff1ae;padding:9px 15px}#settings,#album,#quality,#lens,#factor{border:1px solid #eddca6;color:#4a301d;background:#fffdf2}
+#settings{font-size:14px;min-height:38px;padding:8px 14px}#appTitle{letter-spacing:1px}#status{text-align:center}
+#controls{padding-top:10px}#tray{scrollbar-width:none;padding-top:12px}#tray button{border:1px solid #e4c677}
+#shot{box-shadow:inset 0 0 0 5px #fffae0,0 3px 8px #7e460f20}#quality{width:76px}
+footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}#sheet{background:linear-gradient(#fff1ac,#fffbf0 210px);padding:22px 20px}
+.brand{display:flex;align-items:center;gap:13px}.brand h1{font-size:23px;line-height:1.2;margin:0 0 2px}.brand small{font-size:12px;color:#76502c;letter-spacing:.5px}
+#sheet label,#sheet summary{color:#4a301d}#sheet .row{margin-bottom:14px}#sheet select,#sheet input{background:#fffef9}
+#sheet .light{font-weight:600}#sheet #offline{background:#f7eed6}#sheet #connect{font-weight:600}
+#sheet #disconnect{color:#8c593c;font-size:13px}#err:empty{display:none}details{margin-top:6px;padding:14px 0;border-top:1px solid #ecdcb6}summary{font-size:14px}
+.version{font-size:12px;text-align:center;color:#856c4d;margin:14px auto}#undoText{color:#fff6cb}#tray:empty:before{font-size:12px}
+</style></head><body>
+<div id="app"><header><b id="appTitle">随拍</b><span id="status">尚未连接</span><button id="settings">设置</button></header>
+<div id="preview"><video id="video" autoplay muted playsinline></video><div id="touch"><div id="ring" hidden></div></div><div id="target" hidden></div><div id="info">等待相机权限</div></div>
+<div id="controls"><button id="native">系统相机</button><select id="lens" aria-label="切换镜头" hidden></select><input type="range" id="zoom" min="1" max="4" step=".1" value="1" aria-label="变焦"><button id="factor">1.0×</button></div><div id="scanHint" role="status"></div><div id="tray"></div><div id="health"></div><div id="progress" role="status" style="font-size:12px;text-align:center;color:#6e4b20"></div><div id="msg">本机暂存 · 未发送聊天</div>
+<footer><button id="album">相册</button><button aria-label="拍照" id="shot"></button><select id="quality"><option value="2048">速传</option><option value="2880">均衡</option><option value="1440">省流</option><option value="4096">精细</option></select></footer></div>
+<div role="status" hidden id="undoBar"><span id="undoText"></span><button id="undo">撤销</button></div><section id="sheet"><div class="brand"><img alt="" src="data:image/png;base64,@@ICON@@" width="48" height="48"><div><h1>随拍</h1><small>连接电脑</small></div></div><p>电脑点随拍图标，展开「手机连接」。两端选同一中转，扫描完整黑框图后自动连接。</p>
+<label>配对码</label><input id="pair" placeholder="扫码自动填入，或输入 24 位码" maxlength="36" autocomplete="off" spellcheck="false">
+<div class="row"><button class="light" id="scan">扫码并连接</button><button class="light" id="offline">离线拍照</button></div>
+<label>中转方式</label><select id="mode"><option value="public">公共中转 · 仅限非敏感样张</option><option value="custom">自有 MQTT 服务</option></select>
+<div id="fields" hidden><input id="url" placeholder="wss://服务器:端口/mqtt"><input id="user" placeholder="用户名"><input id="pass" type="password" placeholder="中转设备密码"></div>
+<p id="help">使用 EMQX 公共测试服务。照片在手机加密，服务方可见网络信息和密文大小。请勿拍摄个人信息、私密材料。请用私有中转进行日常传输。</p>
+<label class="quick"><input type="checkbox" id="auto">下次打开直接拍，自动连到这台电脑</label>
+<p class="small">连接后自动传送新照片。开启自动连接后，设备密码会加密保存在本机。</p>
+<p id="err"></p><button class="primary" id="connect">连接并开始拍题</button><button class="plain" id="close">回到相机</button><button class="plain" id="disconnect">断开并取消自动连接</button><details><summary>本机存储</summary><p id="storageMsg">删除随拍里的照片和待传队列，保留正在传输的照片。不会删除图库、电脑和聊天附件。</p><button class="plain" id="clear">清空手机暂存</button></details><div class="version">随拍　1.0.1</div></section>
+<section id="pairResult" hidden><small>已识别配对图</small><h1 id="pairLine"></h1><p id="pairHelp"></p><button id="cancelPair">返回连接设置</button></section>
+<section id="detail"  hidden><div style="display:flex;align-items:center;justify-content:space-between"><h1>照片预览</h1><button class="light" id="done" aria-label="关闭预览" style="font-size:22px;padding:4px 13px">×</button></div><div id="inspect"><img id="photo"></div><p id="detailText"></p><button class="primary" id="retry">传到当前对话</button><button id="remove">删除这张照片</button><p class="small">只删手机随拍中的副本。图库原图和已传到电脑的附件不受影响。</p></section>
+<input id="capture" type="file" accept="image/*" capture="environment" hidden><input id="file" multiple type="file" accept="image/*" hidden>
+<script>
+(function(){
+ var err=document.getElementById('err');
+ function fail(line){err.textContent='B1 · 界面未能初始化，请检查系统 WebView。位置 '+line}
+ window.addEventListener('error',function(e){if(!window.suiBooted)fail(e.lineno||'未知')});
+ window.addEventListener('unhandledrejection',function(){if(!window.suiBooted)fail('本机存储')});
+ setTimeout(function(){if(!window.suiBooted&&!err.textContent)fail('初始化超时')},6500)
+})();
+</script>
+<script>/*LINK*/</script><script>/*PHONE*/</script></body></html>
